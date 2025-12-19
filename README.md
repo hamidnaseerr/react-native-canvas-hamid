@@ -1,4 +1,4 @@
-# react-native-canvas-hamid
+# react-native-canvas-hash
 
 Note this is only for android
 
@@ -17,9 +17,9 @@ High-performance native Android canvas component for React Native with drawing, 
 ## Installation
 
 ```bash
-npm install react-native-canvas-hamid
+npm install react-native-canvas-hash
 # or
-yarn add react-native-canvas-hamid
+yarn add react-native-canvas-hash
 ```
 
 ### Android Setup
@@ -49,7 +49,7 @@ public class MainApplication extends Application implements ReactApplication {
 ```tsx
 import React, { useRef } from 'react';
 import { View, StyleSheet } from 'react-native';
-import CanvasView, { CanvasViewRef } from 'react-native-canvas-hamid';
+import CanvasView, { CanvasViewRef } from 'react-native-canvas-hash';
 
 const App = () => {
   const canvasRef = useRef<CanvasViewRef>(null);
@@ -128,7 +128,7 @@ All methods return Promises and should be awaited.
 ```tsx
 import React, { useRef, useState } from 'react';
 import { View, StyleSheet, TouchableOpacity, Text } from 'react-native';
-import CanvasView, { CanvasViewRef } from 'react-native-canvas-hamid';
+import CanvasView, { CanvasViewRef } from 'react-native-canvas-hash';
 
 const DrawingApp = () => {
   const canvasRef = useRef<CanvasViewRef>(null);
