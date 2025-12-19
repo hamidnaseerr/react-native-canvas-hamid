@@ -1,0 +1,17 @@
+node_modules/
+src/
+*.log
+.DS_Store
+*.iml
+.idea/
+build/
+dist/
+android/build/
+android/.gradle/
+tsconfig.json
+.gitignore
+*.tsbuildinfo
+.vscode/
+.env
+.env.local
+

@@ -1,0 +1,41 @@
+{
+  "name": "react-native-canvas-hamid",
+  "version": "1.0.0",
+  "description": "High-performance native Android canvas component for React Native with drawing, erasing, undo/redo support",
+  "main": "lib/index.js",
+  "types": "lib/index.d.ts",
+  "scripts": {
+    "build": "tsc",
+    "prepublishOnly": "npm run build",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [
+    "react-native",
+    "canvas",
+    "drawing",
+    "android",
+    "native",
+    "sketch",
+    "draw"
+  ],
+  "author": "Hamid",
+  "license": "MIT",
+  "files": [
+    "lib",
+    "android",
+    "README.md"
+  ],
+  "peerDependencies": {
+    "react-native": ">=0.60.0"
+  },
+  "devDependencies": {
+    "@types/react": "^18.0.0",
+    "@types/react-native": "^0.72.0",
+    "typescript": "^5.0.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/hamidnaseerr/react-native-canvas-hamid.git"
+  }
+}
+
