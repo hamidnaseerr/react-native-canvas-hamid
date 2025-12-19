@@ -1,0 +1,12 @@
+node_modules/
+src/
+*.log
+.DS_Store
+*.iml
+.idea/
+build/
+android/build/
+android/.gradle/
+tsconfig.json
+.gitignore
+
