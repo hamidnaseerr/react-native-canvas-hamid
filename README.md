@@ -1,5 +1,7 @@
 # react-native-canvas-hamid
 
+Note this is only for android
+
 High-performance native Android canvas component for React Native with drawing, erasing, undo/redo support.
 
 ## Features
