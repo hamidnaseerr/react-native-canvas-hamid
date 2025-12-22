@@ -24,10 +24,27 @@ yarn add react-native-canvas-hash
 
 ### Android Setup
 
-1. Add the package to your `MainApplication.java`:
+1. **Add the package to `settings.gradle`** (in your project's `android` folder):
 
+```gradle
+include ':react-native-canvas-hash'
+project(':react-native-canvas-hash').projectDir = new File(rootProject.projectDir, '../node_modules/react-native-canvas-hash/android')
+```
+
+2. **Add the dependency to your app's `build.gradle`** (usually `android/app/build.gradle`):
+
+```gradle
+dependencies {
+    // ... other dependencies
+    implementation project(':react-native-canvas-hash')
+}
+```
+
+3. **Add the package to your `MainApplication.java`** (or `MainApplication.kt` if using Kotlin):
+
+**For Java:**
 ```java
-import com.hamid.canvas.CanvasPackage;
+import com.hash.canvas.CanvasPackage;
 
 public class MainApplication extends Application implements ReactApplication {
   // ...
@@ -42,7 +59,23 @@ public class MainApplication extends Application implements ReactApplication {
 }
 ```
 
-2. Sync Gradle files and rebuild.
+**For Kotlin:**
+```kotlin
+import com.hash.canvas.CanvasPackage
+
+class MainApplication : Application(), ReactApplication {
+  // ...
+  
+  override fun getPackages(): List<ReactPackage> {
+    return listOf(
+      MainReactPackage(),
+      CanvasPackage() // Add this line
+    )
+  }
+}
+```
+
+4. **Sync Gradle files** (in Android Studio: File → Sync Project with Gradle Files) and rebuild.
 
 ## Usage
 

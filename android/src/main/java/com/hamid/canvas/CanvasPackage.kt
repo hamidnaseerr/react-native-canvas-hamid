@@ -1,4 +1,4 @@
-package com.hamid.canvas
+package com.hash.canvas
 
 import com.facebook.react.ReactPackage
 import com.facebook.react.bridge.NativeModule

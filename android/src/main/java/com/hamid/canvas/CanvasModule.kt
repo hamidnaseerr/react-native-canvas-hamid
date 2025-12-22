@@ -1,4 +1,4 @@
-package com.hamid.canvas
+package com.hash.canvas
 
 import com.facebook.react.bridge.ReactApplicationContext
 import com.facebook.react.bridge.ReactContextBaseJavaModule

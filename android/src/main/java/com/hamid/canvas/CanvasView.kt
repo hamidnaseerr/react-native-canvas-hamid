@@ -1,4 +1,4 @@
-package com.hamid.canvas
+package com.hash.canvas
 
 import android.content.Context
 import android.graphics.*
