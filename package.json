@@ -1,6 +1,6 @@
 {
   "name": "react-native-canvas-hash",
-  "version": "1.0.3",
+  "version": "1.0.4",
   "description": "High-performance native Android canvas component for React Native with drawing, erasing, undo/redo support",
   "main": "lib/index.js",
   "types": "lib/index.d.ts",
