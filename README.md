@@ -44,7 +44,7 @@ dependencies {
 
 **For Java:**
 ```java
-import com.hash.canvas.CanvasPackage;
+import com.hash.canvas.CanvasPackage
 
 public class MainApplication extends Application implements ReactApplication {
   // ...
@@ -53,7 +53,7 @@ public class MainApplication extends Application implements ReactApplication {
   protected List<ReactPackage> getPackages() {
     return Arrays.<ReactPackage>asList(
       new MainReactPackage(),
-      new CanvasPackage() // Add this line
+      add(CanvasPackage()) // Add this line
     );
   }
 }
