@@ -8,6 +8,7 @@ import android.os.Handler
 import android.os.Looper
 import java.io.ByteArrayOutputStream
 import java.util.*
+import java.util.concurrent.ConcurrentHashMap
 
 data class StrokeData(
     val path: Path,
@@ -16,6 +17,24 @@ data class StrokeData(
 )
 
 class CanvasView(context: Context) : View(context) {
+    companion object {
+        // Static registry to map viewTag to CanvasView instances
+        // This works in both bridge and bridgeless modes
+        private val viewRegistry = ConcurrentHashMap<Int, CanvasView>()
+        
+        fun getViewByTag(viewTag: Int): CanvasView? {
+            return viewRegistry[viewTag]
+        }
+        
+        fun registerView(viewTag: Int, view: CanvasView) {
+            viewRegistry[viewTag] = view
+        }
+        
+        fun unregisterView(viewTag: Int) {
+            viewRegistry.remove(viewTag)
+        }
+    }
+    
     private val paths = mutableListOf<StrokeData>()
     private val undonePaths = mutableListOf<StrokeData>()
     
@@ -475,8 +494,24 @@ class CanvasView(context: Context) : View(context) {
         }
     }
     
+    override fun onAttachedToWindow() {
+        super.onAttachedToWindow()
+        // Register this view with its ID (viewTag)
+        val viewTag = id
+        if (viewTag != View.NO_ID) {
+            registerView(viewTag, this)
+            android.util.Log.d("CanvasView", "Registered view with tag: $viewTag")
+        }
+    }
+    
     override fun onDetachedFromWindow() {
         super.onDetachedFromWindow()
+        // Unregister this view
+        val viewTag = id
+        if (viewTag != View.NO_ID) {
+            unregisterView(viewTag)
+            android.util.Log.d("CanvasView", "Unregistered view with tag: $viewTag")
+        }
         invalidateRunnable?.let { handler.removeCallbacks(it) }
         drawingBitmap?.recycle()
     }
